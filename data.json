@@ -1,0 +1,194 @@
+{
+  "members": [
+    {
+      "id": "@I1@",
+      "name": "张 大爷",
+      "gender": "M",
+      "birthDate": "1920",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "教师",
+      "photo": "",
+      "bio": "家族第一代，教育家"
+    },
+    {
+      "id": "@I2@",
+      "name": "李 大妈",
+      "gender": "F",
+      "birthDate": "1922",
+      "deathDate": "",
+      "birthPlace": "天津市",
+      "occupation": "医生",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I3@",
+      "name": "张 建国",
+      "gender": "M",
+      "birthDate": "1945",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "工程师",
+      "photo": "",
+      "bio": "长子"
+    },
+    {
+      "id": "@I4@",
+      "name": "张 建华",
+      "gender": "F",
+      "birthDate": "1948",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "教师",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I5@",
+      "name": "王 美丽",
+      "gender": "F",
+      "birthDate": "1947",
+      "deathDate": "",
+      "birthPlace": "上海市",
+      "occupation": "护士",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I6@",
+      "name": "张 小明",
+      "gender": "M",
+      "birthDate": "1970",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "程序员",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I7@",
+      "name": "张 小红",
+      "gender": "F",
+      "birthDate": "1973",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "设计师",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I8@",
+      "name": "李 小刚",
+      "gender": "M",
+      "birthDate": "1971",
+      "deathDate": "",
+      "birthPlace": "天津市",
+      "occupation": "医生",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I9@",
+      "name": "张 小宝",
+      "gender": "M",
+      "birthDate": "1995",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "学生",
+      "photo": "",
+      "bio": ""
+    },
+    {
+      "id": "@I10@",
+      "name": "张 小贝",
+      "gender": "F",
+      "birthDate": "1998",
+      "deathDate": "",
+      "birthPlace": "北京市",
+      "occupation": "学生",
+      "photo": "",
+      "bio": ""
+    }
+  ],
+  "relations": [
+    {
+      "id": "R1_1779442509381",
+      "type": "spouse",
+      "from": "@I1@",
+      "to": "@I2@"
+    },
+    {
+      "id": "R2_1779442509381",
+      "type": "father",
+      "from": "@I1@",
+      "to": "@I3@"
+    },
+    {
+      "id": "R3_1779442509381",
+      "type": "mother",
+      "from": "@I2@",
+      "to": "@I3@"
+    },
+    {
+      "id": "R4_1779442509381",
+      "type": "father",
+      "from": "@I1@",
+      "to": "@I4@"
+    },
+    {
+      "id": "R5_1779442509381",
+      "type": "mother",
+      "from": "@I2@",
+      "to": "@I4@"
+    },
+    {
+      "id": "R6_1779442509381",
+      "type": "spouse",
+      "from": "@I3@",
+      "to": "@I5@"
+    },
+    {
+      "id": "R7_1779442509381",
+      "type": "father",
+      "from": "@I3@",
+      "to": "@I6@"
+    },
+    {
+      "id": "R8_1779442509381",
+      "type": "mother",
+      "from": "@I5@",
+      "to": "@I6@"
+    },
+    {
+      "id": "R9_1779442509381",
+      "type": "father",
+      "from": "@I3@",
+      "to": "@I7@"
+    },
+    {
+      "id": "R10_1779442509381",
+      "type": "mother",
+      "from": "@I5@",
+      "to": "@I7@"
+    },
+    {
+      "id": "R11_1779442509381",
+      "type": "spouse",
+      "from": "@I8@",
+      "to": "@I4@"
+    },
+    {
+      "id": "R12_1779442509381",
+      "type": "father",
+      "from": "@I6@",
+      "to": "@I9@"
+    },
+    {
+      "id": "R13_1779442509381",
+      "type": "father",
+      "from": "@I6@",
+      "to": "@I10@"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家谱与族谱管理系统</title>
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>家谱与族谱管理系统</h1>
+        <nav>
+            <button class="nav-btn active" data-tab="members">成员管理</button>
+            <button class="nav-btn" data-tab="relations">关系管理</button>
+            <button class="nav-btn" data-tab="tree">家谱树</button>
+            <button class="nav-btn" data-tab="timeline">时间轴</button>
+            <button class="nav-btn" data-tab="lca">最近公共祖先</button>
+            <button class="nav-btn" data-tab="stats">统计信息</button>
+            <button class="nav-btn" data-tab="import-export">导入导出</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="members" class="tab-content active">
+            <div class="panel">
+                <h2>成员列表</h2>
+                <button id="addMemberBtn" class="btn-primary">添加成员</button>
+                <div id="memberList" class="member-list"></div>
+            </div>
+        </section>
+
+        <section id="relations" class="tab-content">
+            <div class="panel">
+                <h2>关系管理</h2>
+                <button id="addRelationBtn" class="btn-primary">添加关系</button>
+                <div id="inferredRelations" class="inferred-relations">
+                    <h3>自动推断的间接关系</h3>
+                    <div id="inferredList"></div>
+                </div>
+                <div id="relationList" class="relation-list"></div>
+            </div>
+        </section>
+
+        <section id="tree" class="tab-content">
+            <div class="panel full-panel">
+                <h2>家谱树可视化</h2>
+                <div class="tree-controls">
+                    <button id="expandAllBtn" class="btn-secondary">全部展开</button>
+                    <button id="collapseAllBtn" class="btn-secondary">全部折叠</button>
+                    <button id="resetViewBtn" class="btn-secondary">重置视图</button>
+                    <span class="zoom-info">缩放: <span id="zoomLevel">100%</span></span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="treeCanvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="tab-content">
+            <div class="panel full-panel">
+                <h2>家族时间轴</h2>
+                <div class="canvas-container">
+                    <canvas id="timelineCanvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="lca" class="tab-content">
+            <div class="panel">
+                <h2>最近公共祖先查询</h2>
+                <div class="lca-form">
+                    <div class="form-group">
+                        <label>成员1</label>
+                        <select id="lcaMember1"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>成员2</label>
+                        <select id="lcaMember2"></select>
+                    </div>
+                    <button id="findLcaBtn" class="btn-primary">查找最近公共祖先</button>
+                </div>
+                <div id="lcaResult" class="lca-result"></div>
+            </div>
+        </section>
+
+        <section id="stats" class="tab-content">
+            <div class="panel">
+                <h2>统计信息</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">成员总数</div>
+                        <div class="stat-value" id="totalMembers">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">平均寿命</div>
+                        <div class="stat-value" id="avgLifespan">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">最长世系</div>
+                        <div class="stat-value" id="longestLineage">0</div>
+                    </div>
+                </div>
+                <div class="region-distribution">
+                    <h3>地区分布</h3>
+                    <div id="regionList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="import-export" class="tab-content">
+            <div class="panel">
+                <h2>导入导出</h2>
+                <div class="import-section">
+                    <h3>导入GEDCOM</h3>
+                    <input type="file" id="gedcomFile" accept=".ged,.txt">
+                    <button id="importBtn" class="btn-primary">导入</button>
+                    <div id="importResult"></div>
+                </div>
+                <div class="export-section">
+                    <h3>导出GEDCOM</h3>
+                    <button id="exportBtn" class="btn-primary">导出为GEDCOM</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="memberModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">添加成员</h2>
+            <form id="memberForm">
+                <input type="hidden" id="memberId">
+                <div class="form-group">
+                    <label>姓名 *</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label>性别</label>
+                    <select id="memberGender">
+                        <option value="M">男</option>
+                        <option value="F">女</option>
+                        <option value="">未知</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>出生日期</label>
+                    <input type="text" id="memberBirthDate" placeholder="如: 1950年1月1日 或 1950">
+                </div>
+                <div class="form-group">
+                    <label>逝世日期</label>
+                    <input type="text" id="memberDeathDate" placeholder="如: 2020年12月31日 或 2020">
+                </div>
+                <div class="form-group">
+                    <label>出生地</label>
+                    <input type="text" id="memberBirthPlace" placeholder="如: 北京市">
+                </div>
+                <div class="form-group">
+                    <label>职业</label>
+                    <input type="text" id="memberOccupation" placeholder="如: 教师">
+                </div>
+                <div class="form-group">
+                    <label>照片URL</label>
+                    <input type="text" id="memberPhoto" placeholder="图片链接">
+                </div>
+                <div class="form-group">
+                    <label>个人简介</label>
+                    <textarea id="memberBio" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="relationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>添加关系</h2>
+            <form id="relationForm">
+                <div class="form-group">
+                    <label>成员A</label>
+                    <select id="relationFrom" required></select>
+                </div>
+                <div class="form-group">
+                    <label>关系类型</label>
+                    <select id="relationType" required>
+                        <option value="father">父子 (A是B的父亲)</option>
+                        <option value="mother">母子 (A是B的母亲)</option>
+                        <option value="spouse">配偶 (A和B是配偶)</option>
+                        <option value="sibling">兄弟姐妹 (A和B是兄弟姐妹)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>成员B</label>
+                    <select id="relationTo" required></select>
+                </div>
+                <button type="submit" class="btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="static/js/family-tree.js"></script>
+    <script src="static/js/timeline.js"></script>
+    <script src="static/js/app.js"></script>
+</body>
+</html>
